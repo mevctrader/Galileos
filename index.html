@@ -1061,14 +1061,15 @@ const CONFIG = {
   fechaVersion: "2026-11-30",
   nombreCorto: "Galileo's",
   marca: "Galileo's Agentes Aduanales",
-  razonSocial: "[POR COMPLETAR: razón social exacta]",
-  rif: "[POR COMPLETAR]",
+  razonSocial: "GALILEO´S AGENTES ADUANALES, C.A.",
+  rif: "J-509081114",
   autorizacion: "[POR COMPLETAR: N.º de autorización SENIAT]",
-  direccion: "[POR COMPLETAR]",
+  direccion: "Av. Francisco de Miranda, Edif. La Primera, piso 2, of. B y C, L 22, Urb. Campo Alegre, Caracas (Chacao), estado Miranda, zona postal 1060",
+  oficina2: "Multicentro Maiquetía, piso 3, estado La Guaira",
   telefono: "[POR COMPLETAR]",          // ej. "+58 212 000 0000"
   whatsapp: "",                          // solo dígitos con código de país, ej. "584120000000"
-  email: "[POR COMPLETAR]",
-  horarioTexto: "[POR COMPLETAR: días y horas de atención]",
+  email: "aduanas@galileosagentes.com",
+  horarioTexto: "8:00 a. m. a 5:00 p. m. (hora de Caracas)",
   horario: { dias: [1, 2, 3, 4, 5], desde: "08:00", hasta: "17:00" }, // hora de Caracas, 0=domingo
   // Redes sociales: escriba solo el usuario, sin @. Vacío = el botón queda como [POR COMPLETAR].
   redes: {
@@ -1480,7 +1481,7 @@ function applyConfig() {
   $("#ctMail").href = mail ? `mailto:${mail}` : "#contacto";
   $("#ctTel").href = tel ? `tel:${tel.replace(/[^\d+]/g, "")}` : "#contacto";
   $("#ctDl").innerHTML = [
-    ["Dirección", show(CONFIG.direccion)], ["Teléfono", show(CONFIG.telefono)], ["WhatsApp", CONFIG.whatsapp ? esc("+" + CONFIG.whatsapp) : '<span class="ph">[POR COMPLETAR]</span>'],
+    ["Domicilio fiscal", show(CONFIG.direccion)], ["Oficina Maiquetía", show(CONFIG.oficina2)], ["Teléfono", show(CONFIG.telefono)], ["WhatsApp", CONFIG.whatsapp ? esc("+" + CONFIG.whatsapp) : '<span class="ph">[POR COMPLETAR]</span>'],
     ["Correo", show(CONFIG.email)], ["Horario", show(CONFIG.horarioTexto)]
   ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
   if (CONFIG.modoDemo) { $("#demoBanner").hidden = false; $("#demoHint").hidden = false; }
