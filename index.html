@@ -1484,7 +1484,7 @@ function applyConfig() {
     ["Domicilio fiscal", show(CONFIG.direccion)], ["Oficina Maiquetía", show(CONFIG.oficina2)], ["Teléfono", show(CONFIG.telefono)], ["WhatsApp", CONFIG.whatsapp ? esc("+" + CONFIG.whatsapp) : '<span class="ph">[POR COMPLETAR]</span>'],
     ["Correo", show(CONFIG.email)], ["Horario", show(CONFIG.horarioTexto)]
   ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
-  if (CONFIG.modoDemo) { $("#demoBanner").hidden = false; $("#demoHint").hidden = false; }
+  if (CONFIG.modoDemo) { $("#demoHint").hidden = false; }
   $$("img[data-logo]").forEach((i) => { const v = CONFIG[i.dataset.logo]; if (v) i.src = v; });
   applySocial();
   $("#ports").innerHTML = CONFIG.aduanas.map((a) => `<div class="port"><i></i>${esc(a)}</div>`).join("") + (CONFIG.aduanasConfirmadas ? "" : '<p class="small ports-note"><span class="ph">[POR CONFIRMAR según autorización]</span></p>');
